@@ -20,8 +20,12 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 def parse_export(path: Path) -> list[Turn]:
-    lines = path.read_text(encoding="utf-8-sig").splitlines(keepends=True)
-    digest = sha256_file(path)
+    return parse_snapshot(path, path.read_bytes())
+
+def parse_snapshot(path: Path, raw: bytes) -> list[Turn]:
+    """Parse and hash the same immutable byte snapshot."""
+    lines = raw.decode("utf-8-sig").splitlines(keepends=True)
+    digest = hashlib.sha256(raw).hexdigest()
     markers = []
     for i, line in enumerate(lines):
         match = MARKER.match(line.rstrip("\r\n"))
@@ -55,8 +59,8 @@ def write_manifest(turns: list[Turn], destination: Path) -> None:
             f.write(json.dumps(turn.to_dict(), ensure_ascii=False) + "\n")
 
 def audit_export(path: Path) -> dict:
-    turns = parse_export(path)
     raw = path.read_bytes()
+    turns = parse_snapshot(path, raw)
     return {
         "path": str(path),
         "sha256": hashlib.sha256(raw).hexdigest(),
