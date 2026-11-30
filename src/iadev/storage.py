@@ -1,5 +1,5 @@
 """SQLite FTS5 lexical index, deterministic and offline by default."""
-import json
+from contextlib import closing
 import sqlite3
 from pathlib import Path
 from .models import Turn, KnowledgeHit
@@ -22,7 +22,7 @@ def connect(db: Path) -> sqlite3.Connection:
     return conn
 
 def replace_turns(db: Path, turns: list[Turn]) -> int:
-    with connect(db) as conn:
+    with closing(connect(db)) as conn, conn:
         conn.execute("DELETE FROM turns")
         conn.execute("DELETE FROM turns_fts")
         for t in turns:
@@ -43,16 +43,16 @@ def search(db: Path, query: str, limit: int = 10) -> list[KnowledgeHit]:
     if not tokens:
         return []
     expression = " OR ".join('"' + tok.replace('"', '""') + '"' for tok in tokens[:12])
-    with connect(db) as conn:
+    with closing(connect(db)) as conn, conn:
         rows = conn.execute("""
           SELECT t.*, bm25(turns_fts) AS rank FROM turns_fts
           JOIN turns t ON t.id=turns_fts.id
-          WHERE turns_fts MATCH ? ORDER BY rank LIMIT ?
+          WHERE turns_fts MATCH ? ORDER BY rank, t.id LIMIT ?
         """, (expression, limit)).fetchall()
     return [KnowledgeHit(r["id"], r["id"], r["content"][:1200], r["source_path"],
-                         r["line_start"], r["line_end"], float(-r["rank"])) for r in rows]
+                         r["line_start"], r["line_end"], float(-r["rank"]), r["source_sha256"], r["role"]) for r in rows]
 
 def get_turn(db: Path, ident: str) -> dict | None:
-    with connect(db) as conn:
+    with closing(connect(db)) as conn, conn:
         row = conn.execute("SELECT * FROM turns WHERE id=?", (ident,)).fetchone()
     return dict(row) if row else None
