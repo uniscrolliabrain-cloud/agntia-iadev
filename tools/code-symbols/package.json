@@ -1,0 +1,14 @@
+{
+  "name": "@agntia/iadev-code-symbols",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test symbols.test.mjs"
+  },
+  "dependencies": {
+    "typescript": "5.9.2"
+  }
+}
