@@ -29,6 +29,8 @@ class KnowledgeHit:
     line_start: int
     line_end: int
     score: float
+    source_sha256: str = ""
+    role: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
