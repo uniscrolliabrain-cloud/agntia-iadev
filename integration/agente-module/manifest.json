@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "agntia-iadev",
+  "domain": "iadev",
+  "version": "0.1.0",
+  "kind": "service",
+  "state": "DECLARED",
+  "enabled": false,
+  "artifacts": [
+    {
+      "ecosystem": "npm",
+      "package": "@agntia/iadev",
+      "sourceDirectory": "typescript"
+    },
+    {
+      "ecosystem": "python",
+      "package": "agntia-iadev-knowledge",
+      "sourceDirectory": "."
+    }
+  ],
+  "sopReferences": [],
+  "capabilitySources": [
+    "typescript/src/agent-tools.ts",
+    "src/iadev/catalog.py"
+  ],
+  "capabilities": [],
+  "connectors": [
+    {
+      "category": "Repositorios de conocimiento autorizados",
+      "state": "DECLARED",
+      "enabled": false
+    }
+  ]
+}
