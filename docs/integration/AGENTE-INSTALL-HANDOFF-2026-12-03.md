@@ -36,3 +36,11 @@ Trabaja solo en agntia-iadev. Audita código actual y ramas antes de crear archi
 ### Empaquetado y rollback
 
 Construir el paquete declarativo con `npm pack ./integration/agente-module --ignore-scripts`. En el macroturno de verificación, instalar el tarball en un consumidor temporal e importar `@agntia-install/agntia-iadev`. Para revertir el ensayo, quitar la dependencia y restaurar el lockfile desde el punto de partida del consumidor. Los artefactos de servicio usan sus mecanismos nativos. La huella SHA-256 identifica bytes y requiere cotejo con procedencia fiable antes de instalar.
+
+## Macroturno de verificación · 2026-12-03
+
+- **GO condicionado.** Se ajustó search para rechazar entradas inválidas por Promise. 5 tests TS y tarball en consumidor aislado aprobados. Wheel instalado, 3 tests Python aprobados.
+- Base de campaña en GitHub: `0f7562c7b81a15b68ab1ba349536ebaec2eac44e`.
+- Evidencia común: Empaquetado npm del módulo declarativo, instalación offline en un consumidor temporal, importación ESM, estados deshabilitados, huellas reproducibles con ficheros sintéticos, rechazo de entradas inválidas y retirada del paquete comprobados.
+- Pendiente: Resolver cliente de lectura autorizado desde el actor del host.
+- La calificación corresponde al alcance indicado. La integración con el registro y las autorizaciones de agente queda pendiente. Sin cambios de estado en el host, conectores reales ni despliegue.

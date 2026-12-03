@@ -33,7 +33,7 @@ export class KnowledgeClient {
  }
  health(){return this.#request("GET","/health",v=>healthResponseSchema.parse(v));}
  curriculum(){return this.#request("GET","/v1/curriculum",v=>curriculumResponseSchema.parse(v));}
- search(input:unknown){const p=searchInputSchema.parse(input);return this.#request("GET",`/v1/search?query=${encodeURIComponent(p.query)}&limit=${p.limit}`,v=>searchResponseSchema.parse(v));}
+ async search(input:unknown){const p=searchInputSchema.parse(input);return this.#request("GET",`/v1/search?query=${encodeURIComponent(p.query)}&limit=${p.limit}`,v=>searchResponseSchema.parse(v));}
  source(turnId:string){const id=sourceIdSchema.parse(turnId);return this.#request("GET",`/v1/sources/${id}`,v=>sourceResponseSchema.parse(v));}
  context(input:unknown){const p=contextInputSchema.parse(input);return this.#request("POST","/v1/context",v=>contextResponseSchema.parse(v),p);}
 }
